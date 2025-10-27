@@ -1,0 +1,145 @@
+Desafío de programación: Mini red social con Neo4j
+1. Objetivo del ejercicio
+
+Cree una aplicación de consola que simule una minired social usando Neo4j como base de datos gráfica. Los estudiantes aplicarán conceptos de teoría de grafos mientras aprenden a trabajar con bases de datos gráficas, a gestionar personas y sus relaciones de amistad, y a implementar un sistema básico de recomendación de amigos basado en propiedades compartidas.
+
+2. Especificaciones técnicas
+Entrada de datos:
+
+La aplicación debe poder procesar y gestionar:
+
+Una colección de personas con las siguientes propiedades: nombre (obligatorio), ciudad (obligatorio) y una propiedad personalizada adicional de su elección (por ejemplo, edad, profesión, pasatiempo).
+
+Relaciones de amistad bidireccionales entre personas.
+
+Consultas de búsqueda por nombre y solicitudes de recomendaciones basadas en propiedades compartidas.
+
+Pila de tecnología (elija una):
+
+Lenguajes: Python (controlador neo4j), JavaScript/Node.js (controlador neo4j), Java (controlador neo4j-java), C#/.NET (controlador Neo4j), Go (controlador neo4j-go) o PHP (cliente laudis/neo4j-php).
+
+Base de datos: Neo4j ejecutándose en Docker.
+
+Resultado esperado:
+
+El sistema debe proporcionar un menú de consola completo con las siguientes funcionalidades:
+
+```
+=== MINI RED SOCIAL ===
+1. Agregar persona
+2. Enumere a todas las personas  
+3. Buscar persona
+4. Crea amistad
+5. Ver amigos de una persona
+6. Eliminar amistad
+7. Recomendaciones basadas en la ciudad
+8. Recomendaciones de [su propiedad personalizada]
+9. Estadísticas
+0. Salir
+```
+
+3. Reglas y restricciones
+
+Una implementación válida debe cumplir TODAS las siguientes condiciones:
+
+Gestión de personas: agregue nuevas personas con las propiedades requeridas (nombre, ciudad, propiedad personalizada), enumere todas las personas registradas, busque personas por nombre y elimine personas (incluidas sus relaciones).
+
+Gestión de amistades: crea relaciones de amistad bidireccionales, enumera amigos de una persona específica, elimina relaciones de amistad y muestra estadísticas básicas (total de personas, total de amistades).
+
+Sistema de recomendaciones: implementa DOS tipos de recomendaciones de amigos: por ciudad compartida (sugere personas de la misma ciudad que no sean amigos) y por propiedad personalizada compartida (sugere personas que compartan la propiedad adicional que elegiste).
+
+Integridad de los datos: cada persona debe tener un nombre único, las relaciones de amistad deben ser simétricas y no pueden existir amistades duplicadas.
+
+4. Ejemplo de escenario
+
+Instrucciones de configuración:
+
+Paso 1: Iniciar Neo4j con Docker:
+``golpe
+docker run --name neo4j-social -p 7474:7474 -p 7687:7687 -d -e NEO4J_AUTH=neo4j/contraseña123 neo4j:5
+```
+
+Paso 2 - Acceso a la interfaz web:
+- URL: http://localhost:7474
+- Usuario: neo4j
+- Contraseña: password123
+
+Estructura de datos:
+
+Nodo de persona:
+```
+(:Persona {
+  nombre: "Juan Pérez",
+  ciudad: "Córdoba",
+  [su_propiedad]: "valor"
+})
+```
+
+Relación de amistad:
+```
+(persona1)-[:AMIGO_DE]-(persona2)
+```
+
+Consultas de cifrado de muestra:
+
+Crear persona:
+``cifra
+CREAR (:Persona {nombre: "Ana", ciudad: "Córdoba"})
+```
+
+Buscar persona:
+``cifra
+PARTICIPAR (p:Persona {nombre: "Ana"}) VOLVER p
+```
+
+Crear amistad:
+``cifra
+PARTIDO (a:Persona {nombre: "Ana"}), (b:Persona {nombre: "Juan"})
+CREAR (a)-[:AMIGO_DE]->(b), (b)-[:AMIGO_DE]->(a)
+```
+
+Recomendaciones basadas en la ciudad:
+``cifra
+PARTIDO (p:Persona {nombre: "Ana"})
+PARTIDO (candidato:Persona {ciudad: p.ciudad})
+DONDE candidato <> p Y NO (p)-[:AMIGO_DE]-(candidato)
+DEVOLVER candidato.nombre
+```
+
+5. Análisis posterior a la implementación
+
+Una vez que tenga una solución funcional, responda las siguientes preguntas para demostrar su comprensión del problema y la solución implementada.
+
+Pregunta 1: Arquitectura de bases de datos gráficas. ¿Por qué Neo4j (una base de datos gráfica) es más adecuada para esta aplicación de red social que una base de datos relacional tradicional? Describa las ventajas específicas que ofrece el modelo gráfico para las consultas y recomendaciones de relaciones, y explique cómo las consultas Cypher simplifican los recorridos de relaciones complejas.
+
+Pregunta 2: Escalabilidad y rendimiento del sistema. Analice la escalabilidad de su implementación actual. ¿Qué desafíos surgirían si su red social alcanzara millones de usuarios? Describa al menos dos optimizaciones específicas que implementaría para gestionar datos a gran escala y, al mismo tiempo, mantener un buen rendimiento para las recomendaciones de amigos. Considere estrategias de indexación y técnicas de optimización de consultas.
+
+6. Formato de entrega
+
+Una vez completada la implementación y respondidas las preguntas de análisis, debe enviar un repositorio de GitHub. El repositorio debe contener:
+
+El código fuente completo de su aplicación, debidamente organizado y documentado.
+
+Un archivo README.md completo con instrucciones claras de instalación y uso.
+
+Historial de confirmaciones documentado que muestra el progreso del desarrollo.
+
+Comentarios de código que explican la funcionalidad clave y las consultas Cypher.
+
+Criterios de evaluación:
+
+Funcionalidad: Conexión Neo4j, operaciones CRUD completas para personas, gestión de amistades, ambos sistemas de recomendación implementados.
+
+Documentación: README claro con instrucciones de instalación, código comentado apropiadamente.
+
+Instrucciones de entrega: envíe solo el enlace del repositorio de GitHub, asegúrese de que el repositorio sea público e incluya el historial de confirmaciones que demuestre el progreso del desarrollo.
+
+Recursos útiles:
+
+Documentación del conductor:
+- [Controlador Python de Neo4j](https://neo4j.com/docs/python-manual/current/)
+- [Controlador JavaScript de Neo4j](https://neo4j.com/docs/javascript-manual/current/)
+- [Controlador Java de Neo4j](https://neo4j.com/docs/java-manual/current/)
+- [Controlador Neo4j .NET](https://neo4j.com/docs/dotnet-manual/current/)
+
+Nota: El objetivo principal es aprender sobre gráficos y bases de datos. No te preocupes por crear una interfaz perfecta; céntrate en la lógica y las consultas gráficas.
